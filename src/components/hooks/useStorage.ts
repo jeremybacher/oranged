@@ -19,7 +19,9 @@ export function useStorage<T>(
   
   // Use ref to store default value to avoid dependency issues
   const defaultValueRef = useRef(defaultValue);
-  defaultValueRef.current = defaultValue;
+  useEffect(() => {
+    defaultValueRef.current = defaultValue;
+  });
 
   useEffect(() => {
     const loadValue = async () => {
@@ -121,7 +123,9 @@ export function useJSONStorage<T>(
   
   // Use ref to store default value to avoid dependency issues
   const defaultValueRef = useRef(defaultValue);
-  defaultValueRef.current = defaultValue;
+  useEffect(() => {
+    defaultValueRef.current = defaultValue;
+  });
 
   useEffect(() => {
     const loadValue = async () => {
